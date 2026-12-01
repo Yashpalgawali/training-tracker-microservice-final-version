@@ -1,13 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <qualifiedTypeNameHistroy>
-    <fullyQualifiedTypeName name="lombok.Data"/>
-    <fullyQualifiedTypeName name="com.example.demo.dto.FrequencyDto"/>
-    <fullyQualifiedTypeName name="com.example.demo.client.FrequencyClient"/>
-    <fullyQualifiedTypeName name="org.springframework.web.service.annotation.GetExchange"/>
-    <fullyQualifiedTypeName name="org.springframework.stereotype.Component"/>
-    <fullyQualifiedTypeName name="org.springframework.cloud.client.circuitbreaker.httpservice.HttpServiceFallback"/>
-    <fullyQualifiedTypeName name="com.example.demo.client.FrequencyFallBack"/>
-    <fullyQualifiedTypeName name="com.example.demo.dto.Frequency"/>
     <fullyQualifiedTypeName name="org.springframework.http.HttpMethod"/>
     <fullyQualifiedTypeName name="java.time.Duration"/>
     <fullyQualifiedTypeName name="org.springframework.cloud.circuitbreaker.resilience4j.ReactiveResilience4JCircuitBreaker"/>
@@ -37,11 +29,9 @@
     <fullyQualifiedTypeName name="com.example.demo.entity.BaseEntity"/>
     <fullyQualifiedTypeName name="org.springframework.stereotype.Repository"/>
     <fullyQualifiedTypeName name="java.util.Optional"/>
-    <fullyQualifiedTypeName name="java.util.List"/>
     <fullyQualifiedTypeName name="org.springframework.stereotype.Service"/>
     <fullyQualifiedTypeName name="com.example.demo.Repository.EmployeeRepository"/>
     <fullyQualifiedTypeName name="com.example.demo.entity.Employee"/>
-    <fullyQualifiedTypeName name="org.springframework.web.service.registry.ImportHttpServices"/>
     <fullyQualifiedTypeName name="java.util.stream.Collectors"/>
     <fullyQualifiedTypeName name="com.example.demo.exception.ResourceNotFoundException"/>
     <fullyQualifiedTypeName name="org.springframework.transaction.annotation.Transactional"/>
@@ -60,4 +50,14 @@
     <fullyQualifiedTypeName name="org.springframework.http.HttpStatus"/>
     <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.PostMapping"/>
     <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.PathVariable"/>
+    <fullyQualifiedTypeName name="jakarta.validation.constraints.NotNull"/>
+    <fullyQualifiedTypeName name="java.util.List"/>
+    <fullyQualifiedTypeName name="com.example.demo.clients.DesignationClient"/>
+    <fullyQualifiedTypeName name="com.example.demo.dto.DesignationDto"/>
+    <fullyQualifiedTypeName name="org.springframework.web.service.annotation.GetExchange"/>
+    <fullyQualifiedTypeName name="org.springframework.web.service.annotation.HttpExchange"/>
+    <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.RequestHeader"/>
+    <fullyQualifiedTypeName name="com.example.demo.dto.DepartmentDto"/>
+    <fullyQualifiedTypeName name="org.springframework.web.service.registry.ImportHttpServices"/>
+    <fullyQualifiedTypeName name="com.example.demo.clients.DepartmentClient"/>
 </qualifiedTypeNameHistroy>

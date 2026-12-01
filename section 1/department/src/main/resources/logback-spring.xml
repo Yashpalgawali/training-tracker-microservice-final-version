@@ -1,0 +1,14 @@
+<configuration>
+	<inlclude resource="org/springframework/boot/logging/logback/defaults.xml"></inlclude>
+	<inlclude resource="org/springframework/boot/logging/logback/console-appender.xml"></inlclude>
+	
+	<appender name="OpenTelemetry" class="io.opentelemetry.instrumentation.logback.appender.v1_0.OpenTelemetryAppender">
+		<mdcAttributesIncluded>*</mdcAttributesIncluded>
+		<captureCodeAttributes>true</captureCodeAttributes>
+	</appender>
+
+	<root level="INFO">
+		<appender-ref ref="CONSOLE" />
+		<appender-ref ref="OpenTelemetry"></appender-ref>
+	</root>
+</configuration>

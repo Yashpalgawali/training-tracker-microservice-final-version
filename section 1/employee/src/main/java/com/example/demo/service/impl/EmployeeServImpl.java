@@ -158,7 +158,6 @@ public class EmployeeServImpl implements IEmployeeService {
 				
 				ResponseEntity<DesignationDto> designationById = desigClient.getDesignationById(emp.getDesignationId());
 				if(designationById!=null) {
-					
 					DesignationDto desigDto = designationById.getBody();
 					empDto.setDesignation(desigDto.getDesignation());
 				}
@@ -179,7 +178,7 @@ public class EmployeeServImpl implements IEmployeeService {
 
 			}).collect(Collectors.toList());
 		}
-	
+
 		throw new ResourceNotFoundException("Employee", "List", null);
 
 	}

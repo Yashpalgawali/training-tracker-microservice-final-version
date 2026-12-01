@@ -84,9 +84,9 @@ public class DepartmentController {
 	@GetMapping("/build-info")
 	public ResponseEntity<String> getBuildInfo() throws TimeoutException{
 		logger.info("Invoked getBuildInfo() in departmentcontroller ");
-		throw new TimeoutException("build info is not available");
+//		throw new TimeoutException("build info is not available");
 //		throw new NullPointerException("build info is not available");
-//		return ResponseEntity.status(HttpStatus.OK).body(buildVersion);
+		return ResponseEntity.status(HttpStatus.OK).body(buildVersion);
 	}
 	
 	public ResponseEntity<String> getBuildInfoFallback(Throwable throwable) {
