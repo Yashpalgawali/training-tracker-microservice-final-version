@@ -5,14 +5,23 @@ spring:
     import: "optional:configserver:http://localhost:8071/"
   cloud:
     gateway:
-      discovery:
-        locator:
-#          enabled: true
-          enabled: false
-          lower-case-service-id: true
-      httpclient:
-        connect-timeout: 1000
-        response-timeout: 10s
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+              lower-case-service-id: true
+          httpclient:
+            connect-timeout: 1000
+            response-timeout: 10s
+#      discovery:
+#        locator:
+##          enabled: true
+#          enabled: false
+#          lower-case-service-id: true
+#      httpclient:
+#        connect-timeout: 1000
+#        response-timeout: 10s
   data:
     redis:
       host: localhost
@@ -29,6 +38,29 @@ spring:
     password: guest
 
 management:
+  opentelemetry:
+    resource-attributes:
+      service-name: ${spring.application.name}
+      deployment-environment: development
+    logging:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/logs
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    metrics:
+      export:
+        url: http://localhost:4318/v1/metrics
+        step: 10s
+  metrics:
+    tags:
+      application: ${spring.application.name}
   endpoints:
     web:
       exposure:
@@ -39,9 +71,6 @@ management:
   info:
     env:
       enabled: true
-  metrics:
-    tags:
-      application: ${spring.application.name}
 
 info:
   app:
