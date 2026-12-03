@@ -17,6 +17,7 @@ import com.example.demo.mapper.CompanyMapper;
 import com.example.demo.repository.CompanyRepository;
 import com.example.demo.service.ICompanyService;
 
+import io.micrometer.core.instrument.MeterRegistry;
 import lombok.RequiredArgsConstructor;
 
 @Service("compserv")
@@ -26,7 +27,9 @@ public class CompanyServImpl implements ICompanyService {
 	private final CompanyRepository comprepo;
 	
 	private final Logger logger = LoggerFactory.getLogger(CompanyServImpl.class);
-		
+	
+	private final MeterRegistry meterRegistry;
+	
 	@Override
 	public void createCompany(CompanyDto companyDto) {
 		
@@ -45,6 +48,7 @@ public class CompanyServImpl implements ICompanyService {
 		if(savedCompany==null) {
 			throw new GlobalException("Company "+company.getCompanyName()+" is not created");
 		}
+		meterRegistry.counter("company.operations","operation","created").increment();
 	}
 
 	@Override
@@ -86,6 +90,7 @@ public class CompanyServImpl implements ICompanyService {
 		if(savedCompany==null) {
 			throw new GlobalException("Company "+companyDto.getCompanyName()+" is not updated");
 		}
+		meterRegistry.counter("company.operations","operation","updated").increment();
 	}
 
 }

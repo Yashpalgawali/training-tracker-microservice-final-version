@@ -21,6 +21,7 @@ import com.example.demo.repository.DepartmentRepository;
 import com.example.demo.service.IDepartmentService;
 import com.example.demo.service.client.CompanyClient;
 
+import io.micrometer.core.instrument.MeterRegistry;
 import lombok.RequiredArgsConstructor;
 
 @Service("deptserv")
@@ -31,6 +32,8 @@ public class DepartmentServImpl implements IDepartmentService {
 	
 	private final CompanyClient companyClient;
 
+	private final MeterRegistry meterRegistry; 
+	
 	private final Logger logger = LoggerFactory.getLogger(DepartmentServImpl.class);
 	 
 	@Override
@@ -48,6 +51,7 @@ public class DepartmentServImpl implements IDepartmentService {
 		if (savedDept == null) {
 			throw new GlobalException("Department " + departmentDto.getDepartmentName() + " is not created");
 		}
+		meterRegistry.counter("department.operations","operation","created").increment();
 	}
 
 	@Override
@@ -140,7 +144,7 @@ public class DepartmentServImpl implements IDepartmentService {
 		if (savedDept == null) {
 			throw new GlobalException("Department " + departmentDto.getDepartmentName() + " is not updated");
 		}
-
+		meterRegistry.counter("department.operations","operation","updated").increment();
 	}
 
 }
