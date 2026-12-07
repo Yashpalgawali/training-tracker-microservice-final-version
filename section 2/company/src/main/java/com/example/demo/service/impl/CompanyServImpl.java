@@ -60,8 +60,7 @@ public class CompanyServImpl implements ICompanyService {
 
 	@Override
 	public CompanyDto getCompanyByName( String companyName) {
-		logger.info("CorrelationID in Company service {} ");
-				
+		logger.info("CorrelationID in Company service {} ");				
 		Company result = comprepo.findByCompanyName(companyName).orElseThrow(()-> new ResourceNotFoundException("Company", "Name", companyName));
 		return CompanyMapper.mapToCompanyDto(result, new CompanyDto());
 	}
