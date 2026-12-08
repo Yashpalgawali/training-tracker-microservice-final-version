@@ -18,9 +18,12 @@ public class SecurityConfig {
 		serverHttpSecurity.authorizeExchange(exchange -> 
 			
 				exchange.pathMatchers(HttpMethod.GET).permitAll()
-					.pathMatchers("/trainingtracker/company/**").authenticated()
-					.pathMatchers("/trainingtracker/department/**").authenticated()
-					.pathMatchers("/trainingtracker/designation/**").authenticated())
+//					.pathMatchers("/trainingtracker/company/**").authenticated()
+//					.pathMatchers("/trainingtracker/department/**").authenticated()
+//					.pathMatchers("/trainingtracker/designation/**").authenticated())
+				.pathMatchers("/trainingtracker/company/**").hasRole("COMPANY")
+				.pathMatchers("/trainingtracker/department/**").hasRole("DEPARTMENT")
+				.pathMatchers("/trainingtracker/designation/**").hasAnyRole("COMPANY","DEPARTMENT","DESIGNATION") )
 			.oauth2ResourceServer(oauth2ResourceServerSpec-> oauth2ResourceServerSpec.jwt(Customizer.withDefaults()));
 		
 		serverHttpSecurity.csrf(ServerHttpSecurity.CsrfSpec::disable);

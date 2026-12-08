@@ -15,7 +15,7 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
 @Entity
-@Table(name = "tbl_company",uniqueConstraints = @UniqueConstraint(columnNames = {"companyName"})	)
+@Table(name = "tbl_company", uniqueConstraints = @UniqueConstraint(columnNames = {"companyName"})	)
 @Getter @Setter
 @AllArgsConstructor @NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
