@@ -1,4 +1,19 @@
 services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7.3
+    container_name: keycloak
+    ports:
+      - "127.0.0.1:7080:8080"
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: "${KEYCLOAK_ADMIN:-admin}"
+      KC_BOOTSTRAP_ADMIN_PASSWORD: "${KEYCLOAK_ADMIN_PASSWORD:-admin}"
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+    command: "start-dev"
+    extends:
+      file: common-config.yml
+      service: network-deploy-service
+
   trainingtrackerdb:
     image: mysql
     container_name: trainingtrackerdb
@@ -22,6 +37,31 @@ services:
       retries: 25
       timeout: 10s
       interval: 10s
+    extends:
+      file: common-config.yml
+      service: network-deploy-service
+
+  redis:
+    image: redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: [ "CMD-SHELL", "redis-cli ping | grep PONG" ]
+      timeout: 10s
+      retries: 10
+    extends:
+      file: common-config.yml
+      service: network-deploy-service
+
+  grafana-lgtm:
+    image: 'grafana/otel-lgtm'
+    container_name: grafana-lgtm-ms
+    ports:
+      - '3000:3000'
+      - '4317:4317'
+      - '4318:4318'
+    volumes:
+      - grafana-lgtm-data:/data
     extends:
       file: common-config.yml
       service: network-deploy-service
@@ -134,77 +174,77 @@ services:
       file: common-config.yml
       service: microservice-eureka-config
 
-  committee:
-    image: "yashpalgawali/committee:v5"
-    container_name: "committee-ms"
-    ports:
-      - "7470:7470"
-    depends_on:
-      trainingtrackerdb:
-        condition: service_healthy
-      configserver:
-        condition: service_healthy
-      eurekaserver:
-        condition: service_healthy
-    healthcheck:
-      test: "curl --silent --fail http://localhost:7470/actuator/health | grep UP || exit 1"
-      timeout: 10s
-      interval: 5s
-      retries: 30
-      start_period: 10s
-    environment:
-      SPRING_APPLICATION_NAME: "committee"
-    extends:
-      file: common-config.yml
-      service: microservice-eureka-config
+#  committee:
+#    image: "yashpalgawali/committee:v5"
+#    container_name: "committee-ms"
+#    ports:
+#      - "7470:7470"
+#    depends_on:
+#      trainingtrackerdb:
+#        condition: service_healthy
+#      configserver:
+#        condition: service_healthy
+#      eurekaserver:
+#        condition: service_healthy
+#    healthcheck:
+#      test: "curl --silent --fail http://localhost:7470/actuator/health | grep UP || exit 1"
+#      timeout: 10s
+#      interval: 5s
+#      retries: 30
+#      start_period: 10s
+#    environment:
+#      SPRING_APPLICATION_NAME: "committee"
+#    extends:
+#      file: common-config.yml
+#      service: microservice-eureka-config
+#
+#  frequency:
+#    image: "yashpalgawali/frequency:v5"
+#    container_name: "frequency-ms"
+#    ports:
+#      - "7570:7570"
+#    depends_on:
+#      trainingtrackerdb:
+#        condition: service_healthy
+#      configserver:
+#        condition: service_healthy
+#      eurekaserver:
+#        condition: service_healthy
+#    healthcheck:
+#      test: "curl --silent --fail http://localhost:7570/actuator/health | grep UP || exit 1"
+#      timeout: 10s
+#      interval: 5s
+#      retries: 30
+#      start_period: 10s
+#    environment:
+#      SPRING_APPLICATION_NAME: "frequency"
+#    extends:
+#      file: common-config.yml
+#      service: microservice-eureka-config
 
-  frequency:
-    image: "yashpalgawali/frequency:v5"
-    container_name: "frequency-ms"
-    ports:
-      - "7570:7570"
-    depends_on:
-      trainingtrackerdb:
-        condition: service_healthy
-      configserver:
-        condition: service_healthy
-      eurekaserver:
-        condition: service_healthy
-    healthcheck:
-      test: "curl --silent --fail http://localhost:7570/actuator/health | grep UP || exit 1"
-      timeout: 10s
-      interval: 5s
-      retries: 30
-      start_period: 10s
-    environment:
-      SPRING_APPLICATION_NAME: "frequency"
-    extends:
-      file: common-config.yml
-      service: microservice-eureka-config
-
-  training:
-    image: "yashpalgawali/training:v5"
-    container_name: "training-ms"
-    ports:
-      - "7670:7670"
-    depends_on:
-      trainingtrackerdb:
-        condition: service_healthy
-      configserver:
-        condition: service_healthy
-      eurekaserver:
-        condition: service_healthy
-    healthcheck:
-      test: "curl --silent --fail http://localhost:7670/actuator/health | grep UP || exit 1"
-      timeout: 10s
-      interval: 5s
-      retries: 30
-      start_period: 10s
-    environment:
-      SPRING_APPLICATION_NAME: "training"
-    extends:
-      file: common-config.yml
-      service: microservice-eureka-config
+#  training:
+#    image: "yashpalgawali/training:v5"
+#    container_name: "training-ms"
+#    ports:
+#      - "7670:7670"
+#    depends_on:
+#      trainingtrackerdb:
+#        condition: service_healthy
+#      configserver:
+#        condition: service_healthy
+#      eurekaserver:
+#        condition: service_healthy
+#    healthcheck:
+#      test: "curl --silent --fail http://localhost:7670/actuator/health | grep UP || exit 1"
+#      timeout: 10s
+#      interval: 5s
+#      retries: 30
+#      start_period: 10s
+#    environment:
+#      SPRING_APPLICATION_NAME: "training"
+#    extends:
+#      file: common-config.yml
+#      service: microservice-eureka-config
 
   gatewayserver:
     image: "yashpalgawali/gatewayserver:v5"
@@ -229,7 +269,6 @@ services:
 #        condition: service_healthy
 #      training:
 #        condition: service_healthy
-
     environment:
       SPRING_APPLICATION_NAME: "gatewayserver"
     extends:
@@ -239,3 +278,6 @@ services:
 networks: 
   trainingtracker:
     driver: "bridge"
+volumes:
+  grafana-lgtm-data:
+  keycloak_data:
