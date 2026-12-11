@@ -105,8 +105,8 @@ services:
   company:
     image: "yashpalgawali/company:v5"
     container_name: "company-ms"
-    ports:
-      - "7170:7170"
+#    ports:
+#      - "7170:7170"
     depends_on:
       trainingtrackerdb:
         condition: service_healthy
@@ -129,8 +129,8 @@ services:
   department:
     image: "yashpalgawali/department:v5"
     container_name: "department-ms"
-    ports:
-      - "7270:7270"
+#    ports:
+#      - "7270:7270"
     depends_on:
       trainingtrackerdb:
         condition: service_healthy
@@ -153,8 +153,8 @@ services:
   designation:
     image: "yashpalgawali/designation:v5"
     container_name: "designation-ms"
-    ports:
-      - "7370:7370"
+#    ports:
+#      - "7370:7370"
     depends_on:
       trainingtrackerdb:
         condition: service_healthy
