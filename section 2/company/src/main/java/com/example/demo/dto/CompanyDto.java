@@ -20,5 +20,7 @@ public class CompanyDto {
 	@NotBlank(message = "Company name can't be blank")
 	@Size(min = 3, max=30, message = "Company name must have at least 3 or 30 characters")
 	String companyName;
+	
+	Boolean communicationSw;
 }
 

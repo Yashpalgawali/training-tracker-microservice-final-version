@@ -23,8 +23,16 @@ public class Company extends BaseEntity {
 
 	@Id
 	@SequenceGenerator(name = "company_seq", allocationSize = 1, initialValue = 1)
-	@GeneratedValue(generator = "company_seq", strategy = GenerationType.AUTO)	
+	@GeneratedValue(generator = "company_seq", strategy = GenerationType.AUTO)
 	Long companyId;
 	
 	String companyName;
+	
+	Boolean communicationSw;
+
+	public Company(Long companyId, String companyName) {
+		super();
+		this.companyId = companyId;
+		this.companyName = companyName;
+	}
 }

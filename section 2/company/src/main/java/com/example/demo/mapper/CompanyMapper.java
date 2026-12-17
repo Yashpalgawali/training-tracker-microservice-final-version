@@ -9,6 +9,7 @@ public class CompanyMapper {
 
 		company.setCompanyName(companyDto.getCompanyName());
 		company.setCompanyId(companyDto.getCompanyId());
+		company.setCommunicationSw(companyDto.getCommunicationSw());	
 		return company;
 	}
 
@@ -16,6 +17,7 @@ public class CompanyMapper {
 
 		companyDto.setCompanyId(company.getCompanyId());
 		companyDto.setCompanyName(company.getCompanyName());
+		companyDto.setCommunicationSw(company.getCommunicationSw());
 		return companyDto;
 	}
 }

@@ -3,7 +3,7 @@ services:
     image: quay.io/keycloak/keycloak:26.7.3
     container_name: keycloak
     ports:
-      - "127.0.0.1:7080:8080"
+      - "127.0.0.1:7081:8080"
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: "${KEYCLOAK_ADMIN:-admin}"
       KC_BOOTSTRAP_ADMIN_PASSWORD: "${KEYCLOAK_ADMIN_PASSWORD:-admin}"
@@ -126,53 +126,53 @@ services:
       file: common-config.yml
       service: microservice-eureka-config
 
-  department:
-    image: "yashpalgawali/department:v5"
-    container_name: "department-ms"
-#    ports:
-#      - "7270:7270"
-    depends_on:
-      trainingtrackerdb:
-        condition: service_healthy
-      configserver:
-        condition: service_healthy
-      eurekaserver:
-        condition: service_healthy
-    healthcheck:
-      test: "curl --silent --fail http://localhost:7270/actuator/health | grep UP || exit 1"
-      timeout: 10s
-      interval: 5s
-      retries: 30
-      start_period: 10s
-    environment:
-      SPRING_APPLICATION_NAME: department      
-    extends:
-      file: common-config.yml
-      service: microservice-eureka-config
-
-  designation:
-    image: "yashpalgawali/designation:v5"
-    container_name: "designation-ms"
-#    ports:
-#      - "7370:7370"
-    depends_on:
-      trainingtrackerdb:
-        condition: service_healthy
-      configserver:
-        condition: service_healthy
-      eurekaserver:
-        condition: service_healthy
-    healthcheck:
-      test: "curl --silent --fail http://localhost:7370/actuator/health | grep UP || exit 1"
-      timeout: 10s
-      interval: 5s
-      retries: 30
-      start_period: 10s
-    environment:
-      SPRING_APPLICATION_NAME: designation
-    extends:
-      file: common-config.yml
-      service: microservice-eureka-config
+#  department:
+#    image: "yashpalgawali/department:v5"
+#    container_name: "department-ms"
+##    ports:
+##      - "7270:7270"
+#    depends_on:
+#      trainingtrackerdb:
+#        condition: service_healthy
+#      configserver:
+#        condition: service_healthy
+#      eurekaserver:
+#        condition: service_healthy
+#    healthcheck:
+#      test: "curl --silent --fail http://localhost:7270/actuator/health | grep UP || exit 1"
+#      timeout: 10s
+#      interval: 5s
+#      retries: 30
+#      start_period: 10s
+#    environment:
+#      SPRING_APPLICATION_NAME: department      
+#    extends:
+#      file: common-config.yml
+#      service: microservice-eureka-config
+#
+#  designation:
+#    image: "yashpalgawali/designation:v5"
+#    container_name: "designation-ms"
+##    ports:
+##      - "7370:7370"
+#    depends_on:
+#      trainingtrackerdb:
+#        condition: service_healthy
+#      configserver:
+#        condition: service_healthy
+#      eurekaserver:
+#        condition: service_healthy
+#    healthcheck:
+#      test: "curl --silent --fail http://localhost:7370/actuator/health | grep UP || exit 1"
+#      timeout: 10s
+#      interval: 5s
+#      retries: 30
+#      start_period: 10s
+#    environment:
+#      SPRING_APPLICATION_NAME: designation
+#    extends:
+#      file: common-config.yml
+#      service: microservice-eureka-config
 
 #  committee:
 #    image: "yashpalgawali/committee:v5"
@@ -246,6 +246,27 @@ services:
 #      file: common-config.yml
 #      service: microservice-eureka-config
 
+  message:
+    image: "yashpalgawali/message:v5"
+    container_name: "message-ms"
+#    ports:
+#      - "7170:7170"
+    depends_on:
+      rabbit:
+        condition: service_healthy
+#      trainingtrackerdb:
+#        condition: service_healthy
+#      configserver:
+#        condition: service_healthy
+#      eurekaserver:
+#        condition: service_healthy
+    environment:
+      SPRING_APPLICATION_NAME: "message"
+      SPRING_RABBITMQ_HOST: "rabbit"
+    extends:
+      file: common-config.yml
+      service: network-deploy-service
+
   gatewayserver:
     image: "yashpalgawali/gatewayserver:v5"
     container_name: "gatewayserver-ms"
@@ -259,10 +280,10 @@ services:
         condition: service_healthy
       company:
         condition: service_healthy
-      department:
-        condition: service_healthy
-      designation:
-        condition: service_healthy
+#      department:
+#        condition: service_healthy
+#      designation:
+#        condition: service_healthy
 #      frequency:
 #        condition: service_healthy
 #      committee:

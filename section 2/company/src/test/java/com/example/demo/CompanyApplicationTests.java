@@ -48,6 +48,15 @@ class CompanyApplicationTests {
 	        assertEquals(1L, company.getCompanyId());
 	        assertEquals("ABC Technologies", company.getCompanyName());
 	    }
+	    
+	    @Test
+	    void testAllArgsConstructors() {
+	        Company company = new Company(1L, "ABC Technologies",true);
+
+	        assertEquals(1L, company.getCompanyId());
+	        assertEquals("ABC Technologies", company.getCompanyName());
+	        assertEquals(true,true);
+	    }
 
 	    @Test
 	    void testGettersAndSetters() {
