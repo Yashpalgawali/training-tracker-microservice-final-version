@@ -6,11 +6,9 @@ import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.dto.CompanyDto;
-import com.example.demo.dto.CompanyMessageDto;
 import com.example.demo.entity.Company;
 import com.example.demo.exception.GlobalException;
 import com.example.demo.exception.ResourceAlreadyExistsException;
@@ -32,7 +30,6 @@ public class CompanyServImpl implements ICompanyService {
 	
 	private final MeterRegistry meterRegistry;
 	
-	private final StreamBridge streamBridge;
 	
 	@Override
 	public void createCompany(CompanyDto companyDto) {
@@ -54,16 +51,9 @@ public class CompanyServImpl implements ICompanyService {
 			throw new GlobalException("Company "+company.getCompanyName()+" is not created");
 		}
 		meterRegistry.counter("company.operations","operation","created").increment();
-		sendCommunication(savedCompany);
+		
 	}
 
-	private void sendCommunication(Company company) {
-		var companyMsgDto = new CompanyMessageDto(company.getCompanyId() , company.getCompanyName());
-		logger.info("Sending Communication Request for  the details {} ",companyMsgDto);
-		var result = streamBridge.send("sendCommunication-out-O", companyMsgDto);
-		logger.info("Is the Communication request successfully triggered? : {}",result);
-	}
-	
 	@Override
 	public CompanyDto getCompanyById( Long companyId) {
 		logger.info("CorrelationID in Company service {} ");
@@ -104,19 +94,6 @@ public class CompanyServImpl implements ICompanyService {
 			throw new GlobalException("Company "+companyDto.getCompanyName()+" is not updated");
 		}
 		meterRegistry.counter("company.operations","operation","updated").increment();
-	}
-
-	@Override
-	public boolean updateCommunicationStatus(Long companyId) {
-		boolean isUpdated = false;
-		if(companyId!=null) {
-			 
-			Company mappedCompany = comprepo.findById(companyId).orElseThrow(()-> new ResourceNotFoundException("Company", "ID", String.valueOf(companyId)));
-			mappedCompany.setCommunicationSw(true);
-			comprepo.save(mappedCompany);
-			isUpdated = true;
-		}
-		return isUpdated;
 	}
 
 }
