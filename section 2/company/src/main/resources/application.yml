@@ -24,6 +24,12 @@ spring:
     host: "localhost"
     username: guest
     password: guest
+  cloud:
+    stream:
+      bindings:
+        sendCommunication-out-O:
+          destination: send-communication
+          group: ${spring.application.name}
 
 eureka:
  instance:
@@ -82,7 +88,7 @@ logging:
         demo:
           company: debug
   pattern:
-    level: "${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) %magenta([traceId=%X{traceId:-},spanId=%X{spanId:-}]) - %cyan(%msg%n)}"
+    console: "${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) %magenta([traceId=%X{traceId:-},spanId=%X{spanId:-}]) - %cyan(%msg%n)}"
 
 resilience4j.circuitbreaker:
   configs:
