@@ -16,4 +16,5 @@ public interface ICompanyService {
 	
 	public void updateCompany(CompanyDto companyDto);
 	
+	public boolean updateCommunicationStatus(Long companyId);
 }

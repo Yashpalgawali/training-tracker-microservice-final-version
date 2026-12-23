@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.demo.dto.CompanyDto;
 import com.example.demo.entity.Company;
@@ -86,9 +87,11 @@ public class CompanyServImpl implements ICompanyService {
 		}
 		return list.stream().map(comp-> {
 			CompanyDto compDto = new CompanyDto();
-			compDto.setCompanyId(comp.getCompanyId());
-			compDto.setCompanyName(comp.getCompanyName());
-			return compDto;
+			return CompanyMapper.mapToCompanyDto(comp, compDto);
+//			compDto.setCompanyId(comp.getCompanyId());
+//			compDto.setCompanyName(comp.getCompanyName());
+//			compDto.setCommunicationSw(comp.getCommunicationSw());
+//			return compDto;
 		}).collect(Collectors.toList());		
 	}
 
@@ -104,6 +107,25 @@ public class CompanyServImpl implements ICompanyService {
 			throw new GlobalException("Company "+companyDto.getCompanyName()+" is not updated");
 		}
 		meterRegistry.counter("company.operations","operation","updated").increment();
+	}
+
+	@Override
+	@Transactional
+	public boolean updateCommunicationStatus(Long companyId) {
+		boolean isUpdated = false;
+		if(companyId!=null) {
+			Company company = comprepo.findById(companyId).orElseThrow(()-> new ResourceNotFoundException("Company", "ID", String.valueOf(companyId)));
+			company.setCommunicationSw(true);
+			logger.info("In updateCommunicationStatus() the company Object is {} ",company.toString());
+			System.err.println("In updateCommunicationStatus() Object is  \n Id = "+company.getCompanyId()+"\n Name= "+company.getCompanyName()
+						+"\n Status= "+company.getCommunicationSw()
+					);
+			comprepo.save(company);
+			isUpdated= true;
+		}
+		
+		return isUpdated;
+		
 	}
 
 }
