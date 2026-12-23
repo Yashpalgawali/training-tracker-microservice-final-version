@@ -27,7 +27,7 @@ spring:
   cloud:
     stream:
       bindings:
-        sendCommunication-out-O:
+        sendCommunication-out-0:
           destination: send-communication
           group: ${spring.application.name}
 

@@ -12,23 +12,22 @@ import com.example.demo.dto.CompanyMessageDto;
 @Configuration
 public class MessageFunctions {
 
-	private final Logger logger = LoggerFactory.getLogger(MessageFunctions.class);
+    private static final Logger log = LoggerFactory.getLogger(MessageFunctions.class);
 
-	@Bean
-	Function<CompanyMessageDto, CompanyMessageDto> email() {
+    @Bean
+    Function<CompanyMessageDto,CompanyMessageDto> email() {
+        return accountsMsgDto -> {
+            log.info("Sending email with the details : " +  accountsMsgDto.toString());
+            return accountsMsgDto;
+        };
+    }
 
-		return companyMessageDto -> {
-			logger.info("Sending email with the details ", companyMessageDto.toString());
-			return companyMessageDto;
-		};
-	}
+    @Bean
+    Function<CompanyMessageDto,Long> sms() {
+        return accountsMsgDto -> {
+            log.info("Sending sms with the details : " +  accountsMsgDto.toString());
+            return accountsMsgDto.companyId();
+        };
+    }
 
-	@Bean
-	Function<CompanyMessageDto, Long> sms() {
-
-		return companyMessageDto -> {
-			logger.info("Sending sms with the details ", companyMessageDto.toString());
-			return companyMessageDto.companyId();
-		};
-	}
 }

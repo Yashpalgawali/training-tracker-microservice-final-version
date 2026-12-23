@@ -22,5 +22,10 @@ public class CompanyDto {
 	String companyName;
 	
 	Boolean communicationSw;
+	
+	public CompanyDto(Long companyId, String companyName) {
+		this.companyId = companyId;
+		this.companyName = companyName;
+	}
 }
 

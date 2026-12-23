@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.dto.CompanyDto;
@@ -30,6 +31,7 @@ public class CompanyServImpl implements ICompanyService {
 	
 	private final MeterRegistry meterRegistry;
 	
+	private final StreamBridge streamBridge;
 	
 	@Override
 	public void createCompany(CompanyDto companyDto) {
@@ -50,10 +52,18 @@ public class CompanyServImpl implements ICompanyService {
 		if(savedCompany==null) {
 			throw new GlobalException("Company "+company.getCompanyName()+" is not created");
 		}
-		meterRegistry.counter("company.operations","operation","created").increment();
+		meterRegistry.counter("company.operations","operation","created").increment();	 
+		sendCommunication(savedCompany);
+	}
+	
+	private void sendCommunication(Company company) {
+		var companyDto = new CompanyDto(company.getCompanyId(),company.getCompanyName());
+		logger.info("Sending Communication request for the details {} ",companyDto);
+		boolean result  = streamBridge.send("sendCommunication-out-0", companyDto);
+		logger.info("Is the Communication request triggered successfully?: {} ",result);
 		
 	}
-
+	
 	@Override
 	public CompanyDto getCompanyById( Long companyId) {
 		logger.info("CorrelationID in Company service {} ");

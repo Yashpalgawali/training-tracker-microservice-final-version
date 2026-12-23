@@ -1,8 +1,9 @@
 server:
   port: 9010
+
 spring:
   application:
-    name: message
+    name: "message"
   cloud:
     function:
       definition: email|sms
@@ -11,6 +12,7 @@ spring:
         emailsms-in-0:
           destination: send-communication
           group: ${spring.application.name}
+
   rabbitmq:
     host: localhost
     port: 5672
@@ -19,5 +21,10 @@ spring:
     connection-timeout: 10s
 
 logging:
+  level:
+    com:
+      example:
+        demo:
+          message: debug
   pattern:
     console: ${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %cyan(%msg%n)}
