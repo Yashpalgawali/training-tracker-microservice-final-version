@@ -114,6 +114,8 @@ services:
         condition: service_healthy
       eurekaserver:
         condition: service_healthy
+      rabbit:
+        condition: service_healthy
     healthcheck:
       test: "curl --silent --fail http://localhost:7170/actuator/health | grep UP || exit 1"
       timeout: 10s
@@ -138,6 +140,8 @@ services:
 #        condition: service_healthy
 #      eurekaserver:
 #        condition: service_healthy
+#       rabbit:
+#         condition: service_healthy
 #    healthcheck:
 #      test: "curl --silent --fail http://localhost:7270/actuator/health | grep UP || exit 1"
 #      timeout: 10s
@@ -161,6 +165,8 @@ services:
 #      configserver:
 #        condition: service_healthy
 #      eurekaserver:
+#        condition: service_healthy
+#      rabbit:
 #        condition: service_healthy
 #    healthcheck:
 #      test: "curl --silent --fail http://localhost:7370/actuator/health | grep UP || exit 1"
@@ -186,6 +192,8 @@ services:
 #        condition: service_healthy
 #      eurekaserver:
 #        condition: service_healthy
+#      rabbit:
+#        condition: service_healthy
 #    healthcheck:
 #      test: "curl --silent --fail http://localhost:7470/actuator/health | grep UP || exit 1"
 #      timeout: 10s
@@ -197,7 +205,7 @@ services:
 #    extends:
 #      file: common-config.yml
 #      service: microservice-eureka-config
-#
+
 #  frequency:
 #    image: "yashpalgawali/frequency:v5"
 #    container_name: "frequency-ms"
@@ -209,6 +217,8 @@ services:
 #      configserver:
 #        condition: service_healthy
 #      eurekaserver:
+#        condition: service_healthy
+#      rabbit:
 #        condition: service_healthy
 #    healthcheck:
 #      test: "curl --silent --fail http://localhost:7570/actuator/health | grep UP || exit 1"
@@ -233,6 +243,8 @@ services:
 #      configserver:
 #        condition: service_healthy
 #      eurekaserver:
+#        condition: service_healthy
+#      rabbit:
 #        condition: service_healthy
 #    healthcheck:
 #      test: "curl --silent --fail http://localhost:7670/actuator/health | grep UP || exit 1"
