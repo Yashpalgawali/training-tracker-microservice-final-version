@@ -20,6 +20,7 @@ import com.example.demo.repository.CompanyRepository;
 import com.example.demo.service.ICompanyService;
 
 import io.micrometer.core.instrument.MeterRegistry;
+import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 
 @Service("compserv")
